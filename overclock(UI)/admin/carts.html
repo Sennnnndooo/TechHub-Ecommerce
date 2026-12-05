@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart Overview — Overclock Admin</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../assets/css/theme.css" rel="stylesheet">
+</head>
+<body class="admin-body" data-admin-page="carts">
+  <aside class="admin-sidebar" id="admin-sidebar"></aside>
+  <div class="admin-main">
+    <header class="admin-topbar" id="admin-topbar"></header>
+
+    <main class="admin-content">
+      <div class="mb-4">
+        <h1 class="h4 fw-bold mb-1">Shopping Cart Overview</h1>
+        <p class="text-muted small mb-0">See what customers are adding to their carts (sample data).</p>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-xl-3"><div class="stat-card"><div class="stat-icon"><i class="bi bi-cart3"></i></div><div><div class="stat-value">3</div><div class="stat-label">Active Carts</div><div class="stat-note">₱60,395 potential sales</div></div></div></div>
+        <div class="col-6 col-xl-3"><div class="stat-card"><div class="stat-icon amber"><i class="bi bi-exclamation-triangle"></i></div><div><div class="stat-value">3</div><div class="stat-label">Abandoned Carts</div><div class="stat-note">Not updated in 24+ hours</div></div></div></div>
+        <div class="col-6 col-xl-3"><div class="stat-card"><div class="stat-icon green"><i class="bi bi-check-circle"></i></div><div><div class="stat-value">25%</div><div class="stat-label">Checkout Rate</div><div class="stat-note">2 of 8 carts checked out</div></div></div></div>
+        <div class="col-6 col-xl-3"><div class="stat-card"><div class="stat-icon dark"><i class="bi bi-currency-exchange"></i></div><div><div class="stat-value">₱15,527</div><div class="stat-label">Average Cart Value</div><div class="stat-note">Across all carts</div></div></div></div>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-xl-8">
+          <section class="card-oc p-0">
+            <div class="d-flex justify-content-between align-items-center p-3 pb-0">
+              <h2 class="mb-0">Customer Carts</h2>
+              <div class="btn-group" role="group">
+                <button class="btn btn-primary btn-sm" type="button">All</button>
+                <button class="btn btn-outline-secondary btn-sm" type="button">Active</button>
+                <button class="btn btn-outline-secondary btn-sm" type="button">Abandoned</button>
+                <button class="btn btn-outline-secondary btn-sm" type="button">Converted</button>
+              </div>
+            </div>
+            <div class="table-responsive mt-2">
+              <table class="table">
+                <thead><tr><th>Cart ID</th><th>Customer</th><th>Items</th><th>Cart Value</th><th>Last Updated</th><th>Status</th><th></th></tr></thead>
+                <tbody>
+                  <tr><td><strong>CART-208</strong></td><td>Sofia Navarro</td><td><div class="d-flex align-items-center gap-1"><div class="ph-img" style="width:36px;height:27px"></div><div class="ph-img" style="width:36px;height:27px"></div><span class="text-muted small ms-1">2 item(s)</span></div></td><td>₱9,898</td><td>Dec 2, 2026 · 18:40</td><td><span class="badge-status b-green">Active</span></td><td><button class="btn btn-outline-secondary btn-sm" type="button">View</button></td></tr>
+                  <tr><td><strong>CART-207</strong></td><td>Kim Villanueva</td><td><div class="d-flex align-items-center gap-1"><div class="ph-img" style="width:36px;height:27px"></div><span class="text-muted small ms-1">1 item(s)</span></div></td><td>₱11,999</td><td>Dec 2, 2026 · 16:05</td><td><span class="badge-status b-green">Active</span></td><td><button class="btn btn-outline-secondary btn-sm" type="button">View</button></td></tr>
+                  <tr><td><strong>CART-206</strong></td><td>Maria Santos</td><td><div class="d-flex align-items-center gap-1"><div class="ph-img" style="width:36px;height:27px"></div><div class="ph-img" style="width:36px;height:27px"></div><span class="text-muted small ms-1">2 item(s)</span></div></td><td>₱38,498</td><td>Dec 1, 2026 · 21:17</td><td><span class="badge-status b-green">Active</span></td><td><button class="btn btn-outline-secondary btn-sm" type="button">View</button></td></tr>
+                  <tr><td><strong>CART-205</strong></td><td>Juan Dela Cruz</td><td><div class="d-flex align-items-center gap-1"><div class="ph-img" style="width:36px;height:27px"></div><div class="ph-img" style="width:36px;height:27px"></div><span class="text-muted small ms-1">2 item(s)</span></div></td><td>₱7,798</td><td>Dec 1, 2026 · 10:22</td><td><span class="badge-status b-blue">Converted</span></td><td><button class="btn btn-outline-secondary btn-sm" type="button">View</button></td></tr>
+                  <tr><td><strong>CART-204</strong></td><td>Paolo Garcia</td><td><div class="d-flex align-items-center gap-1"><div class="ph-img" style="width:36px;height:27px"></div><div class="ph-img" style="width:36px;height:27px"></div><div class="ph-img" style="width:36px;height:27px"></div></div></td><td>₱27,297</td><td>Nov 29, 2026 · 14:48</td><td><span class="badge-status b-amber">Abandoned</span></td><td><button class="btn btn-outline-secondary btn-sm" type="button">View</button></td></tr>
+                  <tr><td><strong>CART-203</strong></td><td>Miguel Torres</td><td><div class="d-flex align-items-center gap-1"><div class="ph-img" style="width:36px;height:27px"></div><span class="text-muted small ms-1">2 item(s)</span></div></td><td>₱14,598</td><td>Nov 26, 2026 · 08:31</td><td><span class="badge-status b-blue">Converted</span></td><td><button class="btn btn-outline-secondary btn-sm" type="button">View</button></td></tr>
+                  <tr><td><strong>CART-202</strong></td><td>Angela Lim</td><td><div class="d-flex align-items-center gap-1"><div class="ph-img" style="width:36px;height:27px"></div><span class="text-muted small ms-1">1 item(s)</span></div></td><td>₱6,499</td><td>Nov 24, 2026 · 19:55</td><td><span class="badge-status b-amber">Abandoned</span></td><td><button class="btn btn-outline-secondary btn-sm" type="button">View</button></td></tr>
+                  <tr><td><strong>CART-201</strong></td><td>Rafael Cruz</td><td><div class="d-flex align-items-center gap-1"><div class="ph-img" style="width:36px;height:27px"></div><div class="ph-img" style="width:36px;height:27px"></div><span class="text-muted small ms-1">2 item(s)</span></div></td><td>₱12,498</td><td>Nov 21, 2026 · 12:10</td><td><span class="badge-status b-amber">Abandoned</span></td><td><button class="btn btn-outline-secondary btn-sm" type="button">View</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <aside class="col-xl-4">
+          <section class="card-oc h-100">
+            <h2 class="mb-2">Recent Cart Activity</h2>
+            <div class="list-item"><span class="stat-icon" style="width:34px;height:34px"><i class="bi bi-plus"></i></span><div class="list-main"><strong>Sofia Navarro · Added to cart</strong><span>Wave Boom Arm + Shock Mount</span></div><span class="text-muted small">19:12</span></div>
+            <div class="list-item"><span class="stat-icon" style="width:34px;height:34px"><i class="bi bi-plus"></i></span><div class="list-main"><strong>Sofia Navarro · Added to cart</strong><span>Wave XLR Studio Microphone</span></div><span class="text-muted small">18:40</span></div>
+            <div class="list-item"><span class="stat-icon" style="width:34px;height:34px"><i class="bi bi-plus"></i></span><div class="list-main"><strong>Kim Villanueva · Added to cart</strong><span>Echo H9 Studio Headset</span></div><span class="text-muted small">16:05</span></div>
+            <div class="list-item"><span class="stat-icon" style="width:34px;height:34px"><i class="bi bi-arrow-repeat"></i></span><div class="list-main"><strong>Maria Santos · Updated quantity</strong><span>Glide M9 Wireless Pro Mouse</span></div><span class="text-muted small">21:17</span></div>
+            <div class="list-item"><span class="stat-icon" style="width:34px;height:34px"><i class="bi bi-trash"></i></span><div class="list-main"><strong>Maria Santos · Removed from cart</strong><span>Echo H7 Wireless Headset</span></div><span class="text-muted small">20:59</span></div>
+            <div class="list-item"><span class="stat-icon" style="width:34px;height:34px"><i class="bi bi-check"></i></span><div class="list-main"><strong>Juan Dela Cruz · Checked out</strong><span>Glide M9 Wireless Pro Mouse</span></div><span class="text-muted small">10:22</span></div>
+            <div class="list-item"><span class="stat-icon" style="width:34px;height:34px"><i class="bi bi-plus"></i></span><div class="list-main"><strong>Paolo Garcia · Added to cart</strong><span>Forge 4000X Mid-Tower Case</span></div><span class="text-muted small">Nov 29</span></div>
+            <div class="list-item"><span class="stat-icon" style="width:34px;height:34px"><i class="bi bi-check"></i></span><div class="list-main"><strong>Miguel Torres · Checked out</strong><span>Pulse DDR5 32GB 6000MHz</span></div><span class="text-muted small">Nov 26</span></div>
+          </section>
+        </aside>
+      </div>
+
+      <section class="card-oc">
+        <h2 class="mb-1">Most Added Products</h2>
+        <p class="text-muted small mb-3">Products that appear most often in customer carts.</p>
+        <div class="progress-row"><div class="d-flex justify-content-between small"><span>Glide M9 Wireless Pro Mouse</span><strong>4 in carts</strong></div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div></div>
+        <div class="progress-row"><div class="d-flex justify-content-between small"><span>Pulse DDR5 32GB 6000MHz</span><strong>3 in carts</strong></div><div class="bar-track"><div class="bar-fill" style="width:75%"></div></div></div>
+        <div class="progress-row"><div class="d-flex justify-content-between small"><span>Wave USB Streaming Microphone</span><strong>3 in carts</strong></div><div class="bar-track"><div class="bar-fill" style="width:75%"></div></div></div>
+        <div class="progress-row"><div class="d-flex justify-content-between small"><span>Cyclone 120 RGB Fan (3-Pack)</span><strong>2 in carts</strong></div><div class="bar-track"><div class="bar-fill" style="width:50%"></div></div></div>
+        <div class="progress-row mb-0"><div class="d-flex justify-content-between small"><span>Vista 27" QHD 170Hz Monitor</span><strong>2 in carts</strong></div><div class="bar-track"><div class="bar-fill" style="width:50%"></div></div></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/layout.js"></script>
+</body>
+</html>

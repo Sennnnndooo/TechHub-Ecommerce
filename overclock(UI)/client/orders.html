@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders — Overclock</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../assets/css/theme.css" rel="stylesheet">
+</head>
+<body data-page="orders">
+  <header id="site-header"></header>
+
+  <div class="page-banner">
+    <div class="container">
+      <nav class="crumbs"><a href="index.html">Home</a><span>/</span><a href="profile.html">My Account</a><span>/</span><span>My Orders</span></nav>
+      <h1>My Orders</h1>
+      <p>Track, review and manage your purchases.</p>
+    </div>
+  </div>
+
+  <main class="container pb-5">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+      <div class="btn-group flex-wrap" role="group">
+        <button class="btn btn-primary btn-sm" type="button">All (6)</button>
+        <button class="btn btn-outline-secondary btn-sm" type="button">Pending (1)</button>
+        <button class="btn btn-outline-secondary btn-sm" type="button">Processing (1)</button>
+        <button class="btn btn-outline-secondary btn-sm" type="button">Shipped (1)</button>
+        <button class="btn btn-outline-secondary btn-sm" type="button">Delivered (2)</button>
+        <button class="btn btn-outline-secondary btn-sm" type="button">Cancelled (1)</button>
+      </div>
+      <input class="form-control" type="search" placeholder="Search order number..." style="max-width:260px">
+    </div>
+
+    <article class="order-card">
+      <div class="order-card-head">
+        <div class="meta">
+          <div><span>Order Number</span><strong>ORD-1014</strong></div>
+          <div><span>Order Date</span><strong>Dec 1, 2026</strong></div>
+          <div><span>Total Amount</span><strong>₱7,798</strong></div>
+          <div><span>Payment</span><strong>GCash</strong></div>
+        </div>
+        <span class="badge-status b-amber">Pending</span>
+      </div>
+      <div class="order-card-body">
+        <div class="d-flex gap-3 align-items-center flex-wrap">
+          <div class="order-thumbs"><div class="ph-img"></div><div class="ph-img"></div></div>
+          <div><strong>Glide M9 Wireless Pro Mouse</strong> + 1 more<span class="d-block text-muted small">2 item(s)</span></div>
+        </div>
+        <div class="small">Delivery: <span class="badge-status b-amber">Not Yet Shipped</span></div>
+        <div class="d-flex gap-2">
+          <a class="btn btn-primary btn-sm" href="order-details.html"><i class="bi bi-truck me-1"></i>Track Order</a>
+          <a class="btn btn-outline-secondary btn-sm" href="order-details.html">View Details</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="order-card">
+      <div class="order-card-head">
+        <div class="meta">
+          <div><span>Order Number</span><strong>ORD-1011</strong></div>
+          <div><span>Order Date</span><strong>Nov 28, 2026</strong></div>
+          <div><span>Total Amount</span><strong>₱6,499</strong></div>
+          <div><span>Payment</span><strong>Credit / Debit Card</strong></div>
+        </div>
+        <span class="badge-status b-blue">Processing</span>
+      </div>
+      <div class="order-card-body">
+        <div class="d-flex gap-3 align-items-center flex-wrap">
+          <div class="order-thumbs"><div class="ph-img"></div></div>
+          <div><strong>VX-K75 Pro Mechanical Keyboard</strong><span class="d-block text-muted small">1 item(s)</span></div>
+        </div>
+        <div class="small">Delivery: <span class="badge-status b-blue">Preparing</span></div>
+        <div class="d-flex gap-2">
+          <a class="btn btn-primary btn-sm" href="order-details.html"><i class="bi bi-truck me-1"></i>Track Order</a>
+          <a class="btn btn-outline-secondary btn-sm" href="order-details.html">View Details</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="order-card">
+      <div class="order-card-head">
+        <div class="meta">
+          <div><span>Order Number</span><strong>ORD-1008</strong></div>
+          <div><span>Order Date</span><strong>Nov 22, 2026</strong></div>
+          <div><span>Total Amount</span><strong>₱4,148</strong></div>
+          <div><span>Payment</span><strong>Cash on Delivery</strong></div>
+        </div>
+        <span class="badge-status b-blue">Shipped</span>
+      </div>
+      <div class="order-card-body">
+        <div class="d-flex gap-3 align-items-center flex-wrap">
+          <div class="order-thumbs"><div class="ph-img"></div><div class="ph-img"></div></div>
+          <div><strong>Echo H3 Stereo Headset</strong> + 1 more<span class="d-block text-muted small">2 item(s)</span></div>
+        </div>
+        <div class="small">Delivery: <span class="badge-status b-blue">In Transit</span></div>
+        <div class="d-flex gap-2">
+          <a class="btn btn-primary btn-sm" href="order-details.html"><i class="bi bi-truck me-1"></i>Track Order</a>
+          <a class="btn btn-outline-secondary btn-sm" href="order-details.html">View Details</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/layout.js"></script>
+</body>
+</html>

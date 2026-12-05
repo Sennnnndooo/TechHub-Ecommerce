@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Catalog — Overclock Admin</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../assets/css/theme.css" rel="stylesheet">
+</head>
+<body class="admin-body" data-admin-page="catalog">
+  <aside class="admin-sidebar" id="admin-sidebar"></aside>
+  <div class="admin-main">
+    <header class="admin-topbar" id="admin-topbar"></header>
+
+    <main class="admin-content">
+      <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+        <div>
+          <h1 class="h4 fw-bold mb-1">Product Catalog</h1>
+          <p class="text-muted small mb-0">Control what customers see: products, categories and homepage content.</p>
+        </div>
+        <a href="inventory.html" class="btn btn-primary"><i class="bi bi-plus me-1"></i>Add Product</a>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-xl-3"><div class="stat-card"><div class="stat-icon dark"><i class="bi bi-box-seam"></i></div><div><div class="stat-value">25</div><div class="stat-label">Total Products</div><div class="stat-note">In the catalog</div></div></div></div>
+        <div class="col-6 col-xl-3"><div class="stat-card"><div class="stat-icon green"><i class="bi bi-eye"></i></div><div><div class="stat-value">24</div><div class="stat-label">Visible in Store</div><div class="stat-note">Customers can see these</div></div></div></div>
+        <div class="col-6 col-xl-3"><div class="stat-card"><div class="stat-icon"><i class="bi bi-eye-slash"></i></div><div><div class="stat-value">1</div><div class="stat-label">Hidden</div><div class="stat-note">Drafts or coming soon</div></div></div></div>
+        <div class="col-6 col-xl-3"><div class="stat-card"><div class="stat-icon dark"><i class="bi bi-layers"></i></div><div><div class="stat-value">8</div><div class="stat-label">Categories</div><div class="stat-note">Shown in the store menu</div></div></div></div>
+      </div>
+
+      <ul class="nav nav-tabs mb-3">
+        <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-products" type="button">Product Listing</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-categories" type="button">Categories</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-content" type="button">Homepage Content</button></li>
+      </ul>
+
+      <div class="tab-content">
+        <div class="tab-pane fade show active" id="tab-products">
+          <section class="card-oc p-0">
+            <div class="d-flex gap-2 p-3 flex-wrap">
+              <input class="form-control" type="search" placeholder="Search products..." style="max-width:280px">
+              <select class="form-select" style="max-width:180px"><option>All categories</option><option>Keyboards</option><option>Mice</option><option>Headsets</option><option>Monitors</option></select>
+              <select class="form-select" style="max-width:180px"><option>All visibility</option><option>Visible</option><option>Hidden</option></select>
+            </div>
+            <div class="table-responsive">
+              <table class="table">
+                <thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Homepage Sections</th><th>Rating</th><th>Visibility</th><th>Actions</th></tr></thead>
+                <tbody>
+                  <tr><td><div class="d-flex align-items-center gap-2"><div class="ph-img" style="width:44px"></div><div><strong>VX-K75 Pro Mechanical Keyboard</strong><br><span class="text-muted small">P001</span></div></div></td><td>Keyboards</td><td>₱6,499</td><td><span class="tag">Featured</span> <span class="tag tag-dark">Best Seller</span></td><td>★ 4.8</td>
+                    <td><div class="d-flex align-items-center gap-2"><div class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox" checked></div><span class="badge-status b-green">Visible</span></div></td>
+                    <td><button class="btn btn-outline-secondary btn-sm" type="button"><i class="bi bi-pencil"></i> Content</button></td></tr>
+                  <tr><td><div class="d-flex align-items-center gap-2"><div class="ph-img" style="width:44px"></div><div><strong>VX-K60 Compact TKL Keyboard</strong><br><span class="text-muted small">P002</span></div></div></td><td>Keyboards</td><td>₱3,999</td><td><span class="tag" style="background:var(--oc-blue-light);color:var(--oc-blue)">New</span></td><td>★ 4.6</td>
+                    <td><div class="d-flex align-items-center gap-2"><div class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox" checked></div><span class="badge-status b-green">Visible</span></div></td>
+                    <td><button class="btn btn-outline-secondary btn-sm" type="button"><i class="bi bi-pencil"></i> Content</button></td></tr>
+                  <tr><td><div class="d-flex align-items-center gap-2"><div class="ph-img" style="width:44px"></div><div><strong>Glide M3 Ultralight Mouse</strong><br><span class="text-muted small">P004</span></div></div></td><td>Mice</td><td>₱2,999</td><td><span class="tag">Featured</span> <span class="tag tag-dark">Best Seller</span></td><td>★ 4.7</td>
+                    <td><div class="d-flex align-items-center gap-2"><div class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox" checked></div><span class="badge-status b-green">Visible</span></div></td>
+                    <td><button class="btn btn-outline-secondary btn-sm" type="button"><i class="bi bi-pencil"></i> Content</button></td></tr>
+                  <tr><td><div class="d-flex align-items-center gap-2"><div class="ph-img" style="width:44px"></div><div><strong>Echo H7 Wireless Headset</strong><br><span class="text-muted small">P007</span></div></div></td><td>Headsets</td><td>₱7,999</td><td><span class="tag">Featured</span> <span class="tag tag-dark">Best Seller</span></td><td>★ 4.7</td>
+                    <td><div class="d-flex align-items-center gap-2"><div class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox" checked></div><span class="badge-status b-green">Visible</span></div></td>
+                    <td><button class="btn btn-outline-secondary btn-sm" type="button"><i class="bi bi-pencil"></i> Content</button></td></tr>
+                  <tr><td><div class="d-flex align-items-center gap-2"><div class="ph-img" style="width:44px"></div><div><strong>Vista 27" QHD 170Hz Monitor</strong><br><span class="text-muted small">P010</span></div></div></td><td>Monitors</td><td>₱18,999</td><td><span class="tag">Featured</span> <span class="tag tag-dark">Best Seller</span></td><td>★ 4.8</td>
+                    <td><div class="d-flex align-items-center gap-2"><div class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox" checked></div><span class="badge-status b-green">Visible</span></div></td>
+                    <td><button class="btn btn-outline-secondary btn-sm" type="button"><i class="bi bi-pencil"></i> Content</button></td></tr>
+                  <tr><td><div class="d-flex align-items-center gap-2"><div class="ph-img" style="width:44px"></div><div><strong>Vista 32" 4K Pro Monitor</strong><br><span class="text-muted small">P025</span></div></div></td><td>Monitors</td><td>₱39,999</td><td><span class="text-muted">—</span></td><td>—</td>
+                    <td><div class="d-flex align-items-center gap-2"><div class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox"></div><span class="badge-status b-gray">Hidden</span></div></td>
+                    <td><button class="btn btn-outline-secondary btn-sm" type="button"><i class="bi bi-pencil"></i> Content</button></td></tr>
+                  <tr><td><div class="d-flex align-items-center gap-2"><div class="ph-img" style="width:44px"></div><div><strong>Pulse DDR5 32GB 6000MHz</strong><br><span class="text-muted small">P019</span></div></div></td><td>Memory</td><td>₱7,299</td><td><span class="tag">Featured</span> <span class="tag tag-dark">Best Seller</span></td><td>★ 4.8</td>
+                    <td><div class="d-flex align-items-center gap-2"><div class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox" checked></div><span class="badge-status b-green">Visible</span></div></td>
+                    <td><button class="btn btn-outline-secondary btn-sm" type="button"><i class="bi bi-pencil"></i> Content</button></td></tr>
+                  <tr><td><div class="d-flex align-items-center gap-2"><div class="ph-img" style="width:44px"></div><div><strong>Wave USB Streaming Microphone</strong><br><span class="text-muted small">P022</span></div></div></td><td>Streaming</td><td>₱4,999</td><td><span class="tag">Featured</span> <span class="tag" style="background:var(--oc-blue-light);color:var(--oc-blue)">New</span></td><td>★ 4.6</td>
+                    <td><div class="d-flex align-items-center gap-2"><div class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox" checked></div><span class="badge-status b-green">Visible</span></div></td>
+                    <td><button class="btn btn-outline-secondary btn-sm" type="button"><i class="bi bi-pencil"></i> Content</button></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="d-flex justify-content-between p-3 text-muted small">
+              <span>Showing 8 of 25 products</span><span>Toggle visibility to show or hide a product in the store</span>
+            </div>
+          </section>
+        </div>
+
+        <div class="tab-pane fade" id="tab-categories">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <p class="text-muted mb-0 small">Categories appear in the store menu and on the homepage.</p>
+            <button class="btn btn-primary btn-sm" type="button"><i class="bi bi-plus me-1"></i>Add Category</button>
+          </div>
+          <div class="row g-3">
+            <div class="col-md-6"><div class="card-oc d-flex gap-3 align-items-center"><div class="ph-img" style="width:70px;flex:none"></div><div class="flex-grow-1"><strong>Keyboards</strong><div class="text-muted small">Mechanical, wireless and low-profile keyboards.</div><span class="text-primary small fw-bold">3 products</span></div><div class="d-flex gap-1"><button class="btn btn-outline-secondary btn-sm"><i class="bi bi-pencil"></i></button><button class="btn btn-outline-secondary btn-sm"><i class="bi bi-trash"></i></button></div></div></div>
+            <div class="col-md-6"><div class="card-oc d-flex gap-3 align-items-center"><div class="ph-img" style="width:70px;flex:none"></div><div class="flex-grow-1"><strong>Mice</strong><div class="text-muted small">Ultralight, wireless and ergonomic gaming mice.</div><span class="text-primary small fw-bold">3 products</span></div><div class="d-flex gap-1"><button class="btn btn-outline-secondary btn-sm"><i class="bi bi-pencil"></i></button><button class="btn btn-outline-secondary btn-sm"><i class="bi bi-trash"></i></button></div></div></div>
+            <div class="col-md-6"><div class="card-oc d-flex gap-3 align-items-center"><div class="ph-img" style="width:70px;flex:none"></div><div class="flex-grow-1"><strong>Headsets</strong><div class="text-muted small">Wired and wireless headsets with clear mics.</div><span class="text-primary small fw-bold">3 products</span></div><div class="d-flex gap-1"><button class="btn btn-outline-secondary btn-sm"><i class="bi bi-pencil"></i></button><button class="btn btn-outline-secondary btn-sm"><i class="bi bi-trash"></i></button></div></div></div>
+            <div class="col-md-6"><div class="card-oc d-flex gap-3 align-items-center"><div class="ph-img" style="width:70px;flex:none"></div><div class="flex-grow-1"><strong>Monitors</strong><div class="text-muted small">High refresh rate and ultrawide displays.</div><span class="text-primary small fw-bold">4 products</span></div><div class="d-flex gap-1"><button class="btn btn-outline-secondary btn-sm"><i class="bi bi-pencil"></i></button><button class="btn btn-outline-secondary btn-sm"><i class="bi bi-trash"></i></button></div></div></div>
+            <div class="col-md-6"><div class="card-oc d-flex gap-3 align-items-center"><div class="ph-img" style="width:70px;flex:none"></div><div class="flex-grow-1"><strong>PC Cases</strong><div class="text-muted small">Mid-tower, compact and full-tower cases.</div><span class="text-primary small fw-bold">3 products</span></div><div class="d-flex gap-1"><button class="btn btn-outline-secondary btn-sm"><i class="bi bi-pencil"></i></button><button class="btn btn-outline-secondary btn-sm"><i class="bi bi-trash"></i></button></div></div></div>
+            <div class="col-md-6"><div class="card-oc d-flex gap-3 align-items-center"><div class="ph-img" style="width:70px;flex:none"></div><div class="flex-grow-1"><strong>Cooling</strong><div class="text-muted small">AIO liquid coolers, air coolers and fans.</div><span class="text-primary small fw-bold">3 products</span></div><div class="d-flex gap-1"><button class="btn btn-outline-secondary btn-sm"><i class="bi bi-pencil"></i></button><button class="btn btn-outline-secondary btn-sm"><i class="bi bi-trash"></i></button></div></div></div>
+            <div class="col-md-6"><div class="card-oc d-flex gap-3 align-items-center"><div class="ph-img" style="width:70px;flex:none"></div><div class="flex-grow-1"><strong>Memory</strong><div class="text-muted small">DDR4 and DDR5 desktop memory kits.</div><span class="text-primary small fw-bold">3 products</span></div><div class="d-flex gap-1"><button class="btn btn-outline-secondary btn-sm"><i class="bi bi-pencil"></i></button><button class="btn btn-outline-secondary btn-sm"><i class="bi bi-trash"></i></button></div></div></div>
+            <div class="col-md-6"><div class="card-oc d-flex gap-3 align-items-center"><div class="ph-img" style="width:70px;flex:none"></div><div class="flex-grow-1"><strong>Streaming</strong><div class="text-muted small">Microphones and gear for creators.</div><span class="text-primary small fw-bold">3 products</span></div><div class="d-flex gap-1"><button class="btn btn-outline-secondary btn-sm"><i class="bi bi-pencil"></i></button><button class="btn btn-outline-secondary btn-sm"><i class="bi bi-trash"></i></button></div></div></div>
+          </div>
+        </div>
+
+        <div class="tab-pane fade" id="tab-content">
+          <div class="row g-3">
+            <div class="col-lg-7">
+              <div class="card-oc">
+                <h2 class="mb-1">Promotional Banners</h2>
+                <p class="text-muted small mb-3">Shown on the customer homepage. Edit text and turn banners on or off.</p>
+
+                <div class="promo-banner style-blue mb-3"><div><span class="eyebrow" style="color:#D9E9FF">Limited Time</span><h3>Holiday Gear Sale</h3><p>Up to 25% off selected keyboards, mice, headsets and monitors.</p><span class="btn btn-light btn-sm">Shop the Sale</span></div><div class="ph-img ph-4x3"></div></div>
+                <div class="row g-2 mb-2">
+                  <div class="col-md-6"><label class="form-label">Title</label><input class="form-control" value="Holiday Gear Sale"></div>
+                  <div class="col-md-6"><label class="form-label">Subtitle</label><input class="form-control" value="Up to 25% off selected gear."></div>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                  <div class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox" checked><label class="form-check-label small">Show on homepage</label></div>
+                  <button class="btn btn-primary btn-sm" type="button">Save Banner</button>
+                </div>
+
+                <div class="promo-banner style-dark mb-3"><div><span class="eyebrow">Creators</span><h3>Build Your Stream Setup</h3><p>Microphones, boom arms and headsets made for creators.</p><span class="btn btn-light btn-sm">Explore Streaming</span></div><div class="ph-img ph-4x3"></div></div>
+                <div class="row g-2 mb-2">
+                  <div class="col-md-6"><label class="form-label">Title</label><input class="form-control" value="Build Your Stream Setup"></div>
+                  <div class="col-md-6"><label class="form-label">Subtitle</label><input class="form-control" value="Gear made for creators."></div>
+                </div>
+                <div class="d-flex justify-content-between align-items-center">
+                  <div class="form-check form-switch mb-0"><input class="form-check-input" type="checkbox" checked><label class="form-check-label small">Show on homepage</label></div>
+                  <button class="btn btn-primary btn-sm" type="button">Save Banner</button>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <div class="card-oc h-100">
+                <h2 class="mb-1">Homepage Sections</h2>
+                <p class="text-muted small mb-3">Products tagged for each section (edit tags in the Product Listing tab).</p>
+                <h3 class="h6 fw-bold">Featured Products (4)</h3>
+                <div class="list-item"><div class="ph-img" style="width:44px"></div><div class="list-main"><strong>VX-K75 Pro Mechanical Keyboard</strong><span>₱6,499</span></div></div>
+                <div class="list-item"><div class="ph-img" style="width:44px"></div><div class="list-main"><strong>Glide M3 Ultralight Mouse</strong><span>₱2,999</span></div></div>
+                <div class="list-item"><div class="ph-img" style="width:44px"></div><div class="list-main"><strong>Echo H7 Wireless Headset</strong><span>₱7,999</span></div></div>
+                <div class="list-item"><div class="ph-img" style="width:44px"></div><div class="list-main"><strong>Vista 27" QHD 170Hz Monitor</strong><span>₱18,999</span></div></div>
+                <h3 class="h6 fw-bold mt-3">Best Sellers (4)</h3>
+                <div class="list-item"><div class="ph-img" style="width:44px"></div><div class="list-main"><strong>Echo H3 Stereo Headset</strong><span>₱2,499</span></div></div>
+                <div class="list-item"><div class="ph-img" style="width:44px"></div><div class="list-main"><strong>Pulse DDR5 32GB 6000MHz</strong><span>₱7,299</span></div></div>
+                <h3 class="h6 fw-bold mt-3">New Arrivals (4)</h3>
+                <div class="list-item"><div class="ph-img" style="width:44px"></div><div class="list-main"><strong>Glide M9 Wireless Pro Mouse</strong><span>₱5,499</span></div></div>
+                <div class="list-item"><div class="ph-img" style="width:44px"></div><div class="list-main"><strong>Wave USB Streaming Microphone</strong><span>₱4,999</span></div></div>
+                <p class="text-muted small mb-0 mt-2">The homepage shows up to 4 products per section.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/layout.js"></script>
+</body>
+</html>
