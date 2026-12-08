@@ -1,5 +1,5 @@
 <?php
-$host = "localhost"; $user = "root"; $pass = ""; $db = "overclock_db";
+$host = "localhost"; $user = "root"; $pass = "root"; $db = "ecommerce_db";
 $conn = mysqli_connect($host, $user, $pass);
 mysqli_query($conn, "CREATE DATABASE IF NOT EXISTS `$db`");
 mysqli_select_db($conn, $db);

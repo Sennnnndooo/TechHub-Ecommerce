@@ -13,7 +13,7 @@ if ($_POST) {
     if ($user && password_verify($password, $user['password'])) {
         $_SESSION['user_id']  = $user['id'];
         $_SESSION['fullname'] = $user['fullname'];
-        header("Location: dashboard.php");
+        header("Location: ../public_catalog/index.php");
         exit;
     } else {
         $error = "Invalid username or password.";

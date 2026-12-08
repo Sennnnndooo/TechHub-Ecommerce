@@ -1,5 +1,6 @@
 <?php
-require_once __DIR__ . "/../database/db.php";
+session_start(); 
+require_once __DIR__ . "/db.php";
 
 $pageTitle = "Overclock — Gaming Gear & PC Components";
 
@@ -26,16 +27,31 @@ $categories = $conn->query("SELECT id,name FROM categories ORDER BY id LIMIT 8")
 ?>
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><?= htmlspecialchars($pageTitle) ?></title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="../assets/css/theme.css" rel="stylesheet">
-</head>
-<body data-page="home">
-  <header id="site-header"></header>
+	<head>
+	  <meta charset="UTF-8">
+	  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	  <title><?= htmlspecialchars($pageTitle) ?></title>
+	  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+	  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+	  <link href="../overclock(UI)/assets/css/theme.css" rel="stylesheet">
+	</head>
+	<body data-page="home">
+	  <header class="bg-dark text-white p-3 mb-4 shadow-sm">
+	  <div class="container d-flex justify-content-between align-items-center">
+		<a href="index.php" class="text-white text-decoration-none fs-4 fw-bold">TechHub / Overclock</a>
+		
+		<div>
+		  <?php if (isset($_SESSION['user_id'])): ?>
+			<span class="me-3 text-light">Hello, <?= htmlspecialchars($_SESSION['fullname']) ?>!</span>
+			<a href="../account_management/dashboard.php" class="btn btn-outline-light btn-sm me-2">Dashboard</a>
+			<a href="../account_management/logout.php" class="btn btn-danger btn-sm">Logout</a>
+		  <?php else: ?>
+			<a href="../account_management/login.php" class="btn btn-primary btn-sm me-2">Login</a>
+			<a href="../account_management/register.php" class="btn btn-outline-light btn-sm">Register</a>
+		  <?php endif; ?>
+		</div>
+	  </div>
+	</header>
 
   <main>
   
@@ -96,7 +112,7 @@ $categories = $conn->query("SELECT id,name FROM categories ORDER BY id LIMIT 8")
         <div class="row g-3">
           <?php foreach ($featured as $p): ?>
             <div class="col-6 col-md-4 col-lg-3 d-flex">
-              <?php include __DIR__ . "/../includes/_product_card.php"; ?>
+              <?php include __DIR__ .  "/_product_card.php"; ?>
             </div>
           <?php endforeach; ?>
         </div>
@@ -146,7 +162,7 @@ $categories = $conn->query("SELECT id,name FROM categories ORDER BY id LIMIT 8")
         <div class="row g-3">
           <?php foreach ($bestSellers as $p): ?>
             <div class="col-6 col-md-4 col-lg-3 d-flex">
-              <?php include __DIR__ . "/../includes/_product_card.php"; ?>
+              <?php include __DIR__ .  "/_product_card.php"; ?>
             </div>
           <?php endforeach; ?>
         </div>
@@ -166,7 +182,7 @@ $categories = $conn->query("SELECT id,name FROM categories ORDER BY id LIMIT 8")
         <div class="row g-3">
           <?php foreach ($newArrivals as $p): ?>
             <div class="col-6 col-md-4 col-lg-3 d-flex">
-              <?php include __DIR__ . "/../includes/_product_card.php"; ?>
+              <?php include __DIR__ .  "/_product_card.php"; ?>
             </div>
           <?php endforeach; ?>
         </div>
@@ -191,6 +207,6 @@ $categories = $conn->query("SELECT id,name FROM categories ORDER BY id LIMIT 8")
   <footer id="site-footer"></footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="../assets/js/layout.js"></script>
+  <script src="../overclock(UI)/assets/js/layout.js"></script>
 </body>
 </html>

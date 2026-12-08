@@ -8,3 +8,37 @@ CREATE TABLE users (
     password VARCHAR(255),
     reset_token VARCHAR(64)
 );
+
+CREATE TABLE IF NOT EXISTS categories (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(80) NOT NULL UNIQUE,
+  description VARCHAR(255) DEFAULT ''
+);
+
+CREATE TABLE IF NOT EXISTS products (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(150) NOT NULL,
+  slug VARCHAR(150) DEFAULT '',
+  description TEXT,
+  specs TEXT,
+  price DECIMAL(10,2) NOT NULL,
+  old_price DECIMAL(10,2) DEFAULT NULL,
+  stock INT NOT NULL DEFAULT 0,
+  category_id INT NOT NULL,
+  image VARCHAR(255) DEFAULT '',
+  visible TINYINT(1) DEFAULT 1,
+  is_featured TINYINT(1) DEFAULT 0,
+  is_best_seller TINYINT(1) DEFAULT 0,
+  is_new_arrival TINYINT(1) DEFAULT 0,
+  sold INT DEFAULT 0,
+  FOREIGN KEY (category_id) REFERENCES categories(id)
+);
+
+CREATE TABLE IF NOT EXISTS cart_items (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  cart_token VARCHAR(64) NOT NULL,
+  product_id INT NOT NULL,
+  quantity INT NOT NULL DEFAULT 1,
+  UNIQUE KEY uq_cart (cart_token, product_id),
+  FOREIGN KEY (product_id) REFERENCES products(id)
+);

@@ -57,7 +57,6 @@ if ($__img !== '' && !preg_match('#^https?://#i', $__img)) {
     <?php endif; ?>
 
     <div class="mt-auto pt-3">
-      <?php $size = 'sm'; include __DIR__ . '/_add_to_cart_form.php'; ?>
-    </div>
+	<?php $size = 'sm'; include __DIR__ . '/../shopping/_add_to_cart_form.php'; ?>    </div>
   </div>
 </article>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Details — Overclock</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../assets/css/theme.css" rel="stylesheet">
+</head>
+<body data-page="orders">
+  <header id="site-header"></header>
+
+  <main class="container py-4">
+    <nav class="crumbs mb-3"><a href="index.html">Home</a><span>/</span><a href="orders.html">My Orders</a><span>/</span><span>ORD-1014</span></nav>
+
+    <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+      <div>
+        <h1 class="h4 fw-bold mb-0">Order ORD-1014</h1>
+        <p class="text-muted small mb-0">Placed on Dec 1, 2026 · 2 item(s)</p>
+      </div>
+      <div class="d-flex gap-2">
+        <span class="badge-status b-amber">Order: Pending</span>
+        <span class="badge-status b-amber">Delivery: Not Yet Shipped</span>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <section class="card-oc mb-3">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2 class="mb-0">Order Tracking</h2>
+            <span class="text-muted small">J&amp;T Express · Tracking no. available once shipped</span>
+          </div>
+          <div class="timeline">
+            <div class="timeline-step done">
+              <span class="timeline-dot"><i class="bi bi-check"></i></span>
+              <strong>Order Placed</strong><span>We received your order. · Dec 1, 2026</span>
+            </div>
+            <div class="timeline-step">
+              <span class="timeline-dot"></span>
+              <strong>Processing</strong><span>Estimated Dec 2, 2026</span>
+            </div>
+            <div class="timeline-step">
+              <span class="timeline-dot"></span>
+              <strong>Shipped</strong><span>Estimated Dec 3, 2026</span>
+            </div>
+            <div class="timeline-step">
+              <span class="timeline-dot"></span>
+              <strong>Out for Delivery</strong><span>Estimated Dec 5, 2026</span>
+            </div>
+            <div class="timeline-step">
+              <span class="timeline-dot"></span>
+              <strong>Delivered</strong><span>Estimated Dec 6, 2026</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card-oc">
+          <h2 class="mb-3">Ordered Products</h2>
+          <div class="cart-row">
+            <div class="ph-img ph-4x3"></div>
+            <div><h3><a href="product.html">Glide M9 Wireless Pro Mouse</a></h3><div class="text-muted small">₱5,499 × 1</div></div>
+            <div></div><div class="line-total">₱5,499</div><div></div>
+          </div>
+          <div class="cart-row">
+            <div class="ph-img ph-4x3"></div>
+            <div><h3><a href="product.html">Cyclone 120 RGB Fan (3-Pack)</a></h3><div class="text-muted small">₱2,299 × 1</div></div>
+            <div></div><div class="line-total">₱2,299</div><div></div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="col-lg-4">
+        <section class="card-oc mb-3">
+          <h2 class="mb-3">Payment Summary</h2>
+          <div class="summary-row"><span>Subtotal</span><strong>₱7,798</strong></div>
+          <div class="summary-row"><span>Shipping fee</span><strong>FREE</strong></div>
+          <div class="summary-row total"><span>Total Amount</span><span>₱7,798</span></div>
+          <hr class="my-2">
+          <div class="summary-row"><span>Payment method</span><strong>GCash</strong></div>
+          <div class="summary-row"><span>Payment status</span><span class="badge-status b-green">Paid</span></div>
+          <div class="summary-row"><span>Transaction ID</span><span class="text-muted">TXN-50014</span></div>
+        </section>
+
+        <section class="card-oc mb-3">
+          <h2 class="mb-2">Shipping Address</h2>
+          <div class="small" style="color:#475569">
+            <strong>Juan Dela Cruz</strong><br>0917 123 4567<br>
+            123 Mabini St., Brgy. San Antonio<br>Makati City, Metro Manila 1203
+          </div>
+        </section>
+
+        <a href="orders.html" class="btn btn-outline-secondary w-100">Back to My Orders</a>
+        <button type="button" class="btn btn-outline-secondary w-100 mt-2" data-bs-toggle="modal" data-bs-target="#cancelModal">Cancel Order</button>
+      </aside>
+    </div>
+  </main>
+
+  <div class="modal fade" id="cancelModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width:440px">
+      <div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title">Cancel this order?</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div>
+        <div class="modal-body"><p class="mb-0">Pending orders can be cancelled before they are processed. This can't be undone.</p></div>
+        <div class="modal-footer">
+          <button class="btn btn-outline-secondary" type="button" data-bs-dismiss="modal">Keep Order</button>
+          <button class="btn btn-danger" type="button">Cancel Order</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer id="site-footer"></footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/js/layout.js"></script>
+</body>
+</html>
