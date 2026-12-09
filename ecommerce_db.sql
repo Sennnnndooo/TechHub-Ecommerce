@@ -42,3 +42,20 @@ CREATE TABLE IF NOT EXISTS cart_items (
   UNIQUE KEY uq_cart (cart_token, product_id),
   FOREIGN KEY (product_id) REFERENCES products(id)
 );
+
+CREATE TABLE IF NOT EXISTS orders (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT,
+  total DECIMAL(10,2),
+  payment_method VARCHAR(50),
+  status VARCHAR(50) DEFAULT 'Pending',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS order_items (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  order_id INT,
+  product_id INT,
+  quantity INT,
+  price DECIMAL(10,2)
+);CREATE TABLE IF NOT EXISTS products (   id INT AUTO_INCREMENT PRIMARY KEY,   name VARCHAR(150) NOT NULL,   slug VARCHAR(150) DEFAULT '',   description TEXT,   specs TEXT,   price DECIMAL(10,2) NOT NULL,   old_price DECIMAL(10,2) DEFAULT NULL,   stock INT NOT NULL DEFAULT 0,   category_id INT NOT NULL,   image VARCHAR(255) DEFAULT '',   visible TINYINT(1) DEFAULT 1,   is_featured TINYINT(1) DEFAULT 0,   is_best_seller TINYINT(1) DEFAULT 0,   is_new_arrival TINYINT(1) DEFAULT 0,   sold INT DEFAULT 0,   FOREIGN KEY (category_id) REFERENCES categories(id) )

@@ -177,7 +177,7 @@ $pageTitle = "Shopping Cart — Overclock";
 
             <div class="summary-row total"><span>Total</span><span>₱<?= number_format($total) ?></span></div>
 
-            <a href="checkout.html" class="btn btn-primary btn-lg w-100 mt-3">Proceed to Checkout</a>
+            <a href="../checkout_payment/checkout.php" class="btn btn-primary btn-lg w-100 mt-3">Proceed to Checkout</a>
             <a href="products.php" class="btn btn-outline-secondary w-100 mt-2">Continue Shopping</a>
             <p class="form-hint mt-3 mb-0">
               <i class="bi bi-lock me-1"></i>Prices shown in Philippine Peso. Payment options are selected at checkout.
