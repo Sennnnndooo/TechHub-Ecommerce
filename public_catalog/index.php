@@ -36,22 +36,27 @@ $categories = $conn->query("SELECT id,name FROM categories ORDER BY id LIMIT 8")
 	  <link href="../overclock(UI)/assets/css/theme.css" rel="stylesheet">
 	</head>
 	<body data-page="home">
-	  <header class="bg-dark text-white p-3 mb-4 shadow-sm">
-	  <div class="container d-flex justify-content-between align-items-center">
-		<a href="index.php" class="text-white text-decoration-none fs-4 fw-bold">TechHub / Overclock</a>
-		
-		<div>
-		  <?php if (isset($_SESSION['user_id'])): ?>
-			<span class="me-3 text-light">Hello, <?= htmlspecialchars($_SESSION['fullname']) ?>!</span>
-			<a href="../account_management/dashboard.php" class="btn btn-outline-light btn-sm me-2">Dashboard</a>
-			<a href="../account_management/logout.php" class="btn btn-danger btn-sm">Logout</a>
-		  <?php else: ?>
-			<a href="../account_management/login.php" class="btn btn-primary btn-sm me-2">Login</a>
-			<a href="../account_management/register.php" class="btn btn-outline-light btn-sm">Register</a>
-		  <?php endif; ?>
-		</div>
-	  </div>
-	</header>
+	    <header class="bg-dark text-white p-3 mb-4 shadow-sm">
+    <div class="container d-flex justify-content-between align-items-center">
+      <a href="index.php" class="text-white text-decoration-none fs-4 fw-bold">TechHub / Overclock</a>
+      
+      <div>
+        <?php if (isset($_SESSION['user_id'])): ?>
+          <span class="me-3 text-light">Hello, <?= htmlspecialchars($_SESSION['fullname']) ?>!</span>
+          
+          <?php if (isset($_SESSION['role']) && $_SESSION['role'] === 'admin'): ?>
+            <a href="../inventory_admin/inventory/inventory_admin.php" class="btn btn-warning btn-sm me-2 fw-bold text-dark">Admin Panel</a>
+          <?php endif; ?>
+
+          <a href="../account_management/dashboard.php" class="btn btn-outline-light btn-sm me-2">Dashboard</a>
+          <a href="../account_management/logout.php" class="btn btn-danger btn-sm">Logout</a>
+        <?php else: ?>
+          <a href="../account_management/login.php" class="btn btn-primary btn-sm me-2">Login</a>
+          <a href="../account_management/register.php" class="btn btn-outline-light btn-sm">Register</a>
+        <?php endif; ?>
+      </div>
+    </div>
+  </header>
 
   <main>
   
