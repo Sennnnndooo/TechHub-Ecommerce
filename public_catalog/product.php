@@ -144,13 +144,10 @@ $discount  = (!empty($p['old_price']) && $p['old_price'] > $p['price'])
             </div>
           </form>
 
-          <form action="../shopping_cart/shopping/wishlist_handler.php" method="POST" class="mt-2">
-            <input type="hidden" name="action" value="add">
-            <input type="hidden" name="product_id" value="<?= (int)$p['id'] ?>">
-            <button type="submit" class="btn btn-outline-secondary btn-lg">
-              <i class="bi bi-heart me-1"></i>Wishlist
-            </button>
-          </form>
+         <a href="../wishlist_reviews/wishlist.php" class="btn btn-outline-secondary btn-lg mt-2">
+    <i class="bi bi-heart me-1"></i>Wishlist
+</a>
+   
         <?php endif; ?>
 
         <div class="mt-4" style="font-size:.84rem;color:#475569">
@@ -217,6 +214,9 @@ $discount  = (!empty($p['old_price']) && $p['old_price'] > $p['price'])
     }
   </script>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../wishlist_reviews/assets/js/helpers.js"></script>
+<script src="../wishlist_reviews/assets/js/hearts.js"></script>
+<script src="../wishlist_reviews/assets/js/product-reviews.js"></script>
   <script src="../overclock(UI)/assets/js/layout.js"></script>
 </body>
 </html>

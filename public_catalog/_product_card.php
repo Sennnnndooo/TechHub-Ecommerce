@@ -1,4 +1,5 @@
 <?php
+
 $inStock  = (int)$p['stock'] > 0;
 $isLow    = $inStock && (int)$p['stock'] <= 5;
 $discount = (!empty($p['old_price']) && $p['old_price'] > $p['price'])
@@ -27,11 +28,9 @@ if ($__img !== '' && !preg_match('#^https?://#i', $__img)) {
       <?php if (!empty($p['is_new_arrival'])): ?><span class="tag">New</span><?php endif; ?>
       <?php if (!empty($p['is_best_seller'])): ?><span class="tag tag-dark">Best Seller</span><?php endif; ?>
     </div>
-    <form action="../database/wishlist_handler.php" method="POST" class="d-inline">
-      <input type="hidden" name="action" value="add">
-      <input type="hidden" name="product_id" value="<?= (int)$p['id'] ?>">
-      <button class="wish-btn" type="submit" aria-label="Save"><i class="bi bi-heart"></i></button>
-    </form>
+    <button class="wish-btn" type="button" data-product-id="<?= (int)$p['id'] ?>" aria-label="Save">
+    <i class="bi bi-heart"></i>
+</button>
   </div>
 
   <div class="p-3 d-flex flex-column flex-grow-1">
