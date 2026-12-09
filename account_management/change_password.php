@@ -19,32 +19,65 @@ if ($_POST) {
     $user = $stmt->fetch();
 
     if (!password_verify($current, $user['password'])) {
-        $error = "Current password is wrong.";
+        $error = "<div class='alert alert-danger'>Current password is wrong.</div>";
     } elseif ($new != $confirm) {
-        $error = "New passwords do not match.";
+        $error = "<div class='alert alert-danger'>New passwords do not match.</div>";
     } else {
         $hash = password_hash($new, PASSWORD_DEFAULT);
         $update = $pdo->prepare("UPDATE users SET password=? WHERE id=?");
         $update->execute([$hash, $id]);
-        $message = "Password changed!";
+        $message = "<div class='alert alert-success'>Password changed successfully!</div>";
     }
 }
 ?>
 <!DOCTYPE html>
-<html>
-<body>
-<h2>Change Password</h2>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Change Password | TechHub</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../overclock(UI)/assets/css/theme.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+  <header class="bg-dark text-white p-3 mb-4 shadow-sm">
+    <div class="container d-flex justify-content-between align-items-center">
+      <a href="../public_catalog/index.php" class="text-white text-decoration-none fs-4 fw-bold">TechHub / Overclock</a>
+      <div>
+        <a href="dashboard.php" class="btn btn-outline-light btn-sm me-2">Dashboard</a>
+        <a href="logout.php" class="btn btn-danger btn-sm">Logout</a>
+      </div>
+    </div>
+  </header>
 
-<?php if ($error) echo "<p style='color:red'>$error</p>"; ?>
-<?php if ($message) echo "<p style='color:green'>$message</p>"; ?>
+  <div class="container pb-5">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <div class="card-oc p-4">
+          <h3 class="mb-4 fw-bold">Change Password</h3>
+          
+          <?= $error ?>
+          <?= $message ?>
 
-<form method="POST">
-    Current Password: <input type="password" name="current"><br><br>
-    New Password: <input type="password" name="new"><br><br>
-    Confirm New Password: <input type="password" name="confirm"><br><br>
-    <button type="submit">Change Password</button>
-</form>
-
-<p><a href="dashboard.php">Back</a></p>
+          <form method="POST">
+            <div class="mb-3">
+              <label class="form-label">Current Password</label>
+              <input type="password" name="current" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">New Password</label>
+              <input type="password" name="new" class="form-control" required>
+            </div>
+            <div class="mb-4">
+              <label class="form-label">Confirm New Password</label>
+              <input type="password" name="confirm" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-warning w-100">Change Password</button>
+            <a href="dashboard.php" class="btn btn-outline-secondary w-100 mt-2">Back to Dashboard</a>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
 </body>
 </html>

@@ -4,10 +4,6 @@ require_once "inventory_functions.php";
 $message = "";
 $error = "";
 
-function e($value) {
-    return htmlspecialchars((string) $value, ENT_QUOTES, "UTF-8");
-}
-
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     try {
         $action = $_POST["action"] ?? "";
@@ -15,71 +11,42 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         switch ($action) {
             case "add_product":
                 $image = $_FILES["image"] ?? null;
-                $id = addProduct(
-                    $_POST["name"] ?? "",
-                    $_POST["description"] ?? "",
-                    $_POST["price"] ?? "",
-                    $_POST["category_id"] ?? "",
-                    $image,
-                    $_POST["stock_quantity"] ?? ""
-                );
+                $id = addProduct($_POST["name"] ?? "", $_POST["description"] ?? "", $_POST["price"] ?? "", $_POST["category_id"] ?? "", $image, $_POST["stock_quantity"] ?? "");
                 $message = "Product added successfully. Product ID: " . $id;
                 break;
-
             case "edit_product":
                 $image = $_FILES["image"] ?? null;
-                $updated = editProduct(
-                    $_POST["product_id"] ?? 0,
-                    $_POST["name"] ?? "",
-                    $_POST["description"] ?? "",
-                    $_POST["price"] ?? "",
-                    $_POST["category_id"] ?? "",
-                    $_POST["stock_quantity"] ?? "",
-                    $image
-                );
+                $updated = editProduct($_POST["product_id"] ?? 0, $_POST["name"] ?? "", $_POST["description"] ?? "", $_POST["price"] ?? "", $_POST["category_id"] ?? "", $_POST["stock_quantity"] ?? "", $image);
                 $message = $updated ? "Product information updated." : "Product not found.";
                 break;
-
             case "delete_product":
                 $deleted = deleteProduct($_POST["product_id"] ?? 0);
                 $message = $deleted ? "Product deleted." : "Product not found.";
                 break;
-
             case "update_price":
                 $updated = updateProductPrice($_POST["product_id"] ?? 0, $_POST["new_price"] ?? "");
                 $message = $updated ? "Product price updated." : "Product not found.";
                 break;
-
             case "add_category":
                 $id = addCategory($_POST["category_name"] ?? "");
                 $message = "Category added. Category ID: " . $id;
                 break;
-
             case "edit_category":
                 $updated = editCategory($_POST["category_id"] ?? 0, $_POST["new_category_name"] ?? "");
                 $message = $updated ? "Category updated." : "Category not found.";
                 break;
-
             case "delete_category":
                 $deleted = deleteCategory($_POST["category_id"] ?? 0);
-                $message = $deleted
-                    ? "Category deleted."
-                    : "Category could not be deleted. It may not exist or products are still assigned to it.";
+                $message = $deleted ? "Category deleted." : "Category could not be deleted.";
                 break;
-
             case "update_stock":
                 $updated = updateStockQuantity($_POST["product_id"] ?? 0, $_POST["new_quantity"] ?? "");
                 $message = $updated ? "Stock quantity updated." : "Product not found.";
                 break;
-
             case "update_availability":
-                $updated = updateStockAvailability(
-                    $_POST["product_id"] ?? 0,
-                    $_POST["is_available"] ?? "0"
-                );
+                $updated = updateStockAvailability($_POST["product_id"] ?? 0, $_POST["is_available"] ?? "0");
                 $message = $updated ? "Stock availability updated." : "Product not found.";
                 break;
-
             default:
                 $error = "Unknown action.";
         }
@@ -90,9 +57,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 $products = getAllProducts();
 $categories = getAllCategories();
-$lowStockThreshold = isset($_GET["threshold"]) && is_numeric($_GET["threshold"])
-    ? max(0, (int) $_GET["threshold"])
-    : 5;
+$lowStockThreshold = isset($_GET["threshold"]) && is_numeric($_GET["threshold"]) ? max(0, (int) $_GET["threshold"]) : 5;
 $lowStockProducts = getLowStockProducts($lowStockThreshold);
 ?>
 <!DOCTYPE html>
@@ -100,247 +65,195 @@ $lowStockProducts = getLowStockProducts($lowStockThreshold);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inventory and Product Administration</title>
+    <title>Inventory Admin | TechHub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link href="../../overclock(UI)/assets/css/theme.css" rel="stylesheet">
 </head>
-<body>
-    <h1>Inventory and Product Administration</h1>
-    <p>Basic testing page for the inventory PHP functions. Data is stored temporarily in the current PHP session.</p>
+<body class="bg-light">
+    <header class="bg-dark text-white p-3 mb-4 shadow-sm">
+    <div class="container d-flex justify-content-between align-items-center">
+        <a href="../../public_catalog/index.php" class="text-white text-decoration-none fs-4 fw-bold">TechHub / Overclock Admin</a>
+        <div>
+            <a href="../../admin_dashboard/index.php" class="btn btn-outline-light btn-sm me-2">Dashboard</a>
+            <a href="../../public_catalog/index.php" class="btn btn-outline-light btn-sm me-2">View Store</a>
+            <a href="../../account_management/logout.php" class="btn btn-danger btn-sm">Logout</a>
+        </div>
+		</div>
+	</header>
 
-    <?php if ($message !== ""): ?>
-        <p><strong><?php echo e($message); ?></strong></p>
-    <?php endif; ?>
+    <div class="container pb-5">
+        <h2 class="mb-4 fw-bold">Inventory & Product Management</h2>
 
-    <?php if ($error !== ""): ?>
-        <p><strong>Error: <?php echo e($error); ?></strong></p>
-    <?php endif; ?>
+        <?php if ($message !== ""): ?>
+            <div class="alert alert-success"><?= e($message) ?></div>
+        <?php endif; ?>
+        <?php if ($error !== ""): ?>
+            <div class="alert alert-danger"><?= e($error) ?></div>
+        <?php endif; ?>
 
-    <hr>
+        <div class="row g-4 mb-4">
+            <div class="col-lg-5">
+                <div class="card-oc p-4">
+                    <h4 class="mb-3">Add New Product</h4>
+                    <form method="POST" enctype="multipart/form-data">
+                        <input type="hidden" name="action" value="add_product">
+                        <div class="mb-2">
+                            <label class="form-label">Product Name</label>
+                            <input type="text" name="name" class="form-control" required>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label">Description</label>
+                            <textarea name="description" class="form-control" rows="2"></textarea>
+                        </div>
+                        <div class="row g-2 mb-2">
+                            <div class="col-6">
+                                <label class="form-label">Price (₱)</label>
+                                <input type="number" name="price" class="form-control" min="0" step="0.01" required>
+                            </div>
+                            <div class="col-6">
+                                <label class="form-label">Stock</label>
+                                <input type="number" name="stock_quantity" class="form-control" min="0" required>
+                            </div>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label">Category</label>
+                            <select name="category_id" class="form-select" required>
+                                <option value="">Select category</option>
+                                <?php foreach ($categories as $category): ?>
+                                    <option value="<?= e($category["id"]) ?>"><?= e($category["name"]) ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Image</label>
+                            <input type="file" name="image" class="form-control" accept="image/*">
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Add Product</button>
+                    </form>
+                </div>
+            </div>
 
-    <h2>Add New Product</h2>
-    <form method="POST" enctype="multipart/form-data">
-        <input type="hidden" name="action" value="add_product">
-
-        <p>
-            <label>Product name:</label><br>
-            <input type="text" name="name" required>
-        </p>
-
-        <p>
-            <label>Description:</label><br>
-            <textarea name="description" rows="3" cols="40"></textarea>
-        </p>
-
-        <p>
-            <label>Price:</label><br>
-            <input type="number" name="price" min="0" step="0.01" required>
-        </p>
-
-        <p>
-            <label>Category:</label><br>
-            <select name="category_id" required>
-                <option value="">Select category</option>
-                <?php foreach ($categories as $category): ?>
-                    <option value="<?php echo e($category["id"]); ?>"><?php echo e($category["name"]); ?></option>
-                <?php endforeach; ?>
-            </select>
-        </p>
-
-        <p>
-            <label>Stock quantity:</label><br>
-            <input type="number" name="stock_quantity" min="0" step="1" required>
-        </p>
-
-        <p>
-            <label>Product image (JPG, PNG, GIF, WEBP; max 5 MB):</label><br>
-            <input type="file" name="image" accept=".jpg,.jpeg,.png,.gif,.webp">
-        </p>
-
-        <button type="submit">Add Product</button>
-    </form>
-
-    <hr>
-
-    <h2>Products</h2>
-    <?php if (empty($products)): ?>
-        <p>No products yet. Add a product using the form above.</p>
-    <?php else: ?>
-        <?php foreach ($products as $product): ?>
-            <fieldset>
-                <legend>
-                    Product #<?php echo e($product["id"]); ?>:
-                    <?php echo e($product["name"]); ?>
-                </legend>
-
-                <?php if (!empty($product["image"])): ?>
-                    <p>
-                        <img src="<?php echo e($product["image"]); ?>" alt="Product image" width="120">
-                    </p>
-                <?php endif; ?>
-
-                <p><strong>Description:</strong> <?php echo e($product["description"]); ?></p>
-                <p><strong>Price:</strong> <?php echo number_format((float) $product["price"], 2); ?></p>
-                <p><strong>Category ID:</strong> <?php echo e($product["category_id"]); ?></p>
-                <p><strong>Stock quantity:</strong> <?php echo e($product["stock_quantity"]); ?></p>
-                <p><strong>Availability:</strong> <?php echo $product["is_available"] ? "Available" : "Unavailable"; ?></p>
-
-                <h3>Edit Product Information</h3>
-                <form method="POST" enctype="multipart/form-data">
-                    <input type="hidden" name="action" value="edit_product">
-                    <input type="hidden" name="product_id" value="<?php echo e($product["id"]); ?>">
-
-                    <p>
-                        <label>Name:</label><br>
-                        <input type="text" name="name" value="<?php echo e($product["name"]); ?>" required>
-                    </p>
-
-                    <p>
-                        <label>Description:</label><br>
-                        <textarea name="description" rows="2" cols="40"><?php echo e($product["description"]); ?></textarea>
-                    </p>
-
-                    <p>
-                        <label>Price:</label><br>
-                        <input type="number" name="price" min="0" step="0.01" value="<?php echo e($product["price"]); ?>" required>
-                    </p>
-
-                    <p>
-                        <label>Category:</label><br>
-                        <select name="category_id" required>
-                            <?php foreach ($categories as $category): ?>
-                                <option value="<?php echo e($category["id"]); ?>" <?php echo ((int) $product["category_id"] === (int) $category["id"]) ? "selected" : ""; ?>>
-                                    <?php echo e($category["name"]); ?>
-                                </option>
+            <div class="col-lg-7">
+                <div class="card-oc p-4 mb-4">
+                    <h4 class="mb-3">Low-Stock Monitoring</h4>
+                    <form method="GET" class="d-flex align-items-center gap-2 mb-3">
+                        <label class="form-label mb-0 text-nowrap">Threshold:</label>
+                        <input type="number" name="threshold" class="form-control form-control-sm" style="width:80px" value="<?= e($lowStockThreshold) ?>">
+                        <button type="submit" class="btn btn-outline-primary btn-sm">Check</button>
+                    </form>
+                    <?php if (empty($lowStockProducts)): ?>
+                        <p class="text-muted mb-0">No products at or below this threshold.</p>
+                    <?php else: ?>
+                        <ul class="list-group">
+                            <?php foreach ($lowStockProducts as $lsp): ?>
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    <?= e($lsp["name"]) ?>
+                                    <span class="badge bg-danger rounded-pill"><?= e($lsp["stock_quantity"]) ?> left</span>
+                                </li>
                             <?php endforeach; ?>
-                        </select>
-                    </p>
+                        </ul>
+                    <?php endif; ?>
+                </div>
 
-                    <p>
-                        <label>Stock quantity:</label><br>
-                        <input type="number" name="stock_quantity" min="0" value="<?php echo e($product["stock_quantity"]); ?>" required>
-                    </p>
+                <div class="card-oc p-4">
+                    <h4 class="mb-3">Manage Categories</h4>
+                    <form method="POST" class="d-flex gap-2 mb-3">
+                        <input type="hidden" name="action" value="add_category">
+                        <input type="text" name="category_name" class="form-control" placeholder="New category name" required>
+                        <button type="submit" class="btn btn-primary">Add</button>
+                    </form>
+                    <div class="d-flex flex-wrap gap-2">
+                        <?php foreach ($categories as $cat): ?>
+                            <div class="border rounded p-2 d-flex align-items-center gap-2 bg-white">
+                                <span><?= e($cat["name"]) ?></span>
+                                <form method="POST" class="d-inline">
+                                    <input type="hidden" name="action" value="delete_category">
+                                    <input type="hidden" name="category_id" value="<?= e($cat["id"]) ?>">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger py-0 px-1"><i class="bi bi-x-circle"></i></button>
+                                </form>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-                    <p>
-                        <label>Replace image (optional):</label><br>
-                        <input type="file" name="image" accept=".jpg,.jpeg,.png,.gif,.webp">
-                    </p>
+        <div class="card-oc p-4">
+            <h4 class="mb-4">Product List</h4>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Product</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($products as $p): ?>
+                            <tr>
+                                <td>
+                                    <strong><?= e($p["name"]) ?></strong><br>
+                                    <small class="text-muted">ID: <?= e($p["id"]) ?></small>
+                                </td>
+                                <td>₱<?= number_format((float)$p["price"], 2) ?></td>
+                                <td><?= e($p["stock"]) ?></td>
+                                <td>
+                                    <span class="badge <?= $p["visible"] ? 'bg-success' : 'bg-secondary' ?>">
+                                        <?= $p["visible"] ? 'Visible' : 'Hidden' ?>
+                                    </span>
+                                </td>
+                                <td>
+                                    <button type="button" class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#editModal<?= $p['id'] ?>">Edit</button>
+                                    <form method="POST" class="d-inline" onsubmit="return confirm('Delete this product?');">
+                                        <input type="hidden" name="action" value="delete_product">
+                                        <input type="hidden" name="product_id" value="<?= e($p["id"]) ?>">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                                    </form>
+                                </td>
+                            </tr>
 
-                    <button type="submit">Save Product Changes</button>
-                </form>
+                            <div class="modal fade" id="editModal<?= $p['id'] ?>" tabindex="-1">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <form method="POST" enctype="multipart/form-data">
+                                            <div class="modal-header">
+                                                <h5 class="modal-title">Edit Product</h5>
+                                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                            </div>
+                                            <div class="modal-body">
+                                                <input type="hidden" name="action" value="edit_product">
+                                                <input type="hidden" name="product_id" value="<?= e($p["id"]) ?>">
+                                                <div class="mb-2">
+                                                    <label class="form-label">Name</label>
+                                                    <input type="text" name="name" class="form-control" value="<?= e($p["name"]) ?>" required>
+                                                </div>
+                                                <div class="mb-2">
+                                                    <label class="form-label">Price</label>
+                                                    <input type="number" name="price" class="form-control" value="<?= e($p["price"]) ?>" required>
+                                                </div>
+                                                <div class="mb-2">
+                                                    <label class="form-label">Stock</label>
+                                                    <input type="number" name="stock_quantity" class="form-control" value="<?= e($p["stock"]) ?>" required>
+                                                </div>
+                                            </div>
+                                            <div class="modal-footer">
+                                                <button type="submit" class="btn btn-primary">Save Changes</button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
 
-                <h3>Update Product Price</h3>
-                <form method="POST">
-                    <input type="hidden" name="action" value="update_price">
-                    <input type="hidden" name="product_id" value="<?php echo e($product["id"]); ?>">
-                    <label>New price:</label>
-                    <input type="number" name="new_price" min="0" step="0.01" required>
-                    <button type="submit">Update Price</button>
-                </form>
-
-                <h3>Monitor and Update Stock</h3>
-                <form method="POST">
-                    <input type="hidden" name="action" value="update_stock">
-                    <input type="hidden" name="product_id" value="<?php echo e($product["id"]); ?>">
-                    <label>New stock quantity:</label>
-                    <input type="number" name="new_quantity" min="0" step="1" required>
-                    <button type="submit">Update Stock</button>
-                </form>
-
-                <h3>Update Stock Availability</h3>
-                <form method="POST">
-                    <input type="hidden" name="action" value="update_availability">
-                    <input type="hidden" name="product_id" value="<?php echo e($product["id"]); ?>">
-                    <select name="is_available">
-                        <option value="1" <?php echo $product["is_available"] ? "selected" : ""; ?>>Available</option>
-                        <option value="0" <?php echo !$product["is_available"] ? "selected" : ""; ?>>Unavailable</option>
-                    </select>
-                    <button type="submit">Update Availability</button>
-                </form>
-
-                <h3>Delete Product</h3>
-                <form method="POST" onsubmit="return confirm('Are you sure you want to delete this product?');">
-                    <input type="hidden" name="action" value="delete_product">
-                    <input type="hidden" name="product_id" value="<?php echo e($product["id"]); ?>">
-                    <button type="submit">Delete Product</button>
-                </form>
-            </fieldset>
-        <?php endforeach; ?>
-    <?php endif; ?>
-
-    <hr>
-
-    <h2>Manage Product Categories</h2>
-
-    <h3>Add Category</h3>
-    <form method="POST">
-        <input type="hidden" name="action" value="add_category">
-        <label>Category name:</label>
-        <input type="text" name="category_name" required>
-        <button type="submit">Add Category</button>
-    </form>
-
-    <h3>Existing Categories</h3>
-    <?php if (empty($categories)): ?>
-        <p>No categories available.</p>
-    <?php else: ?>
-        <?php foreach ($categories as $category): ?>
-            <fieldset>
-                <legend>Category #<?php echo e($category["id"]); ?></legend>
-                <p>Current name: <?php echo e($category["name"]); ?></p>
-
-                <form method="POST">
-                    <input type="hidden" name="action" value="edit_category">
-                    <input type="hidden" name="category_id" value="<?php echo e($category["id"]); ?>">
-                    <label>New name:</label>
-                    <input type="text" name="new_category_name" value="<?php echo e($category["name"]); ?>" required>
-                    <button type="submit">Rename Category</button>
-                </form>
-
-                <form method="POST" onsubmit="return confirm('Delete this category?');">
-                    <input type="hidden" name="action" value="delete_category">
-                    <input type="hidden" name="category_id" value="<?php echo e($category["id"]); ?>">
-                    <button type="submit">Delete Category</button>
-                </form>
-            </fieldset>
-        <?php endforeach; ?>
-    <?php endif; ?>
-
-    <hr>
-
-    <h2>Low-Stock Monitoring</h2>
-    <form method="GET">
-        <label>Low-stock threshold:</label>
-        <input type="number" name="threshold" min="0" value="<?php echo e($lowStockThreshold); ?>">
-        <button type="submit">Check Low Stock</button>
-    </form>
-
-    <?php if (empty($lowStockProducts)): ?>
-        <p>No products are at or below this stock threshold.</p>
-    <?php else: ?>
-        <table border="1" cellpadding="6">
-            <thead>
-                <tr>
-                    <th>Product ID</th>
-                    <th>Product Name</th>
-                    <th>Stock Quantity</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php foreach ($lowStockProducts as $lowStockProduct): ?>
-                    <tr>
-                        <td><?php echo e($lowStockProduct["id"]); ?></td>
-                        <td><?php echo e($lowStockProduct["name"]); ?></td>
-                        <td><?php echo e($lowStockProduct["stock_quantity"]); ?></td>
-                    </tr>
-                <?php endforeach; ?>
-            </tbody>
-        </table>
-    <?php endif; ?>
-
-    <hr>
-
-    <h2>Current Inventory Summary</h2>
-    <p>Total products: <?php echo count($products); ?></p>
-    <p>Total categories: <?php echo count($categories); ?></p>
-    <p>Products at low stock: <?php echo count($lowStockProducts); ?></p>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

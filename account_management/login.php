@@ -13,12 +13,13 @@ if ($_POST) {
     if ($user && password_verify($password, $user['password'])) {
         $_SESSION['user_id']  = $user['id'];
         $_SESSION['fullname'] = $user['fullname'];
-        
-        // ITO YUNG PARA SA ADMIN
         $_SESSION['role'] = $user['role'] ?? 'customer';
 
-        // Deretso sa Catalog ni Melvin
-        header("Location: ../public_catalog/index.php");
+        if ($_SESSION['role'] === 'admin') {
+            header("Location: ../admin_dashboard/index.php");
+        } else {
+            header("Location: ../public_catalog/index.php");
+        }
         exit;
     } else {
         $error = "Invalid username or password.";
