@@ -61,10 +61,10 @@
     <header>
       <a class="brand" href="#" aria-label="TechHub home">TechHub</a>
       <nav aria-label="Main navigation">
-        <a class="active" href="checkout.html">Checkout</a>
-        <a href="payments.php">Payments</a>
-        <a href="#orders">My Orders</a>
-      </nav>
+		  <a class="active" href="checkout.php">Checkout</a>
+		  <a href="payments.php">Payments</a>
+		  <a href="../order_management/orders.php">My Orders</a>
+		</nav>
       <span class="demo">Demo checkout</span>
     </header>
 
