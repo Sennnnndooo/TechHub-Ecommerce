@@ -44,7 +44,8 @@ body[data-page="account"] .site-footer{margin-top:auto}
 .announcement-bar{background:var(--oc-navy);color:#AFC3DE;font-size:.78rem;text-align:center;padding:.5rem 1rem}
 .site-navbar{background:var(--oc-navy);padding:.65rem 0}
 .site-navbar .navbar-brand{display:flex;align-items:center;gap:.55rem}
-.logo-text{color:#fff;font-weight:800;letter-spacing:.12em;font-size:1.05rem}
+.brand-logo{display:block;width:auto;height:30px}
+.auth-box .brand-logo,.card-oc .brand-logo{filter:brightness(0)}
 .site-navbar .nav-link{
   color:#C7D4E6;font-size:.88rem;font-weight:500;
   padding:.45rem .8rem;border-bottom:2px solid transparent;

@@ -3,10 +3,7 @@
   const isAdmin = body.classList.contains("admin-body");
   const root = isAdmin ? "../" : "";
 
-  const logo = `<svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true">
-      <path d="M17 2 30 9.5v15L17 32 4 24.5v-15z" fill="#0066FF"/>
-      <path d="M10.5 11h4l2.5 7 2.5-7h4L18.8 23h-3.6z" fill="#fff"/>
-    </svg><span class="logo-text">OVERCLOCK</span>`;
+  const logo = `<img class="brand-logo" src="../assets/brand_kit/overclock.solidtypeface-w.png" alt="Overclock">`;
 
   function storeHeader(page) {
     const nav = [
